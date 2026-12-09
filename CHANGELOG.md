@@ -13,13 +13,14 @@ As far as possible, we try to adhere to [Symfony guidelines](https://symfony.com
 
 ---
 
-## [3.6.0](https://github.com/crowdsecurity/php-capi-client/releases/tag/v3.6.0) - 2026-12-08
+## [3.6.0](https://github.com/crowdsecurity/php-capi-client/releases/tag/v3.6.0) - 2026-12-09
 [_Compare with previous release_](https://github.com/crowdsecurity/php-capi-client/compare/v3.5.3...v3.6.0)
 
 
 ### Changed
 
 - Allow Symfony 8 packages
+- Use `crowdsec/common` `^3.1.0` dependency
 
 ### Fixed
 
