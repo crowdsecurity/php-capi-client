@@ -13,6 +13,21 @@ As far as possible, we try to adhere to [Symfony guidelines](https://symfony.com
 
 ---
 
+## [3.6.0](https://github.com/crowdsecurity/php-capi-client/releases/tag/v3.6.0) - 2026-12-08
+[_Compare with previous release_](https://github.com/crowdsecurity/php-capi-client/compare/v3.5.3...v3.6.0)
+
+
+### Changed
+
+- Allow Symfony 8 packages
+
+### Fixed
+
+- Remove default values that were never applied on required signal fields (Symfony 8 forbids required fields with a default)
+- Send a request again when `pushSignals` is called with an empty array (regression from 3.5.3)
+
+---
+
 ## [3.5.3](https://github.com/crowdsecurity/php-capi-client/releases/tag/v3.5.3) - 2026-06-03
 [_Compare with previous release_](https://github.com/crowdsecurity/php-capi-client/compare/v3.5.2...v3.5.3)
 
