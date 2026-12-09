@@ -247,16 +247,18 @@ class Watcher extends AbstractClient
      * @throws ClientException
      */
     public function pushSignals(array $signals): array
-    {      
+    {
         $batchSize = 50;
         $indexedSignals = array_values($signals);
-        $chunks = array_chunk($indexedSignals, $batchSize);
-        $result = [];
+        // An empty list still sends one request, as before batching was introduced.
+        $chunks = array_chunk($indexedSignals, $batchSize) ?: [[]];
+        $lastChunk = array_pop($chunks);
         foreach ($chunks as $chunk) {
-            $result = $this->manageRequest('POST', Constants::SIGNALS_ENDPOINT, $chunk);
+            $this->manageRequest('POST', Constants::SIGNALS_ENDPOINT, $chunk);
         }
 
-        return $result;
+        // The response of the last batch is returned
+        return $this->manageRequest('POST', Constants::SIGNALS_ENDPOINT, $lastChunk);
     }
 
     /**
